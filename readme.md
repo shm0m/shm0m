@@ -1,19 +1,27 @@
 <a href="https://www.shaimadrh.xyz">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-    <img src="assets/hero-light.svg" width="100%" alt="shaïma, cybersecurity and AI engineer. I teach AI to find vulnerabilities. I protect it. I scale the loop.">
+    <img src="assets/hero-light.svg" width="100%" alt="shaïma">
   </picture>
 </a>
 
 ### About
 
-I'm **Shaima**, a cybersecurity and AI engineer. I build agents that hunt vulnerabilities, and I red-team LLMs: AI for security, and security for AI. A finding only counts once I've exploited it.
+**A finding only counts once I've exploited it.**
 
 - Incoming vulnerability management engineer at Thales: AI that finds which CVEs are actually exploitable
 - Bug bounty hunter on [HackerOne](https://hackerone.com/shm0m?type=user) since August 2026: prompt injection and guardrail bypass
 - 2200+ points across 105 challenges on [Root-Me](https://www.root-me.org/klawd-1067490?lang=fr)
 - Final year of an MEng in Cybersecurity at ECE Paris, 4.0/4.0 GPA
 - French (native), English (C1), Arabic (C1), Spanish (B2)
+
+### Selected work
+
+| project | what it does |
+|:---|:---|
+| [**argos**](https://github.com/shm0m/argos) | Removes refusal from an LLM by editing its weights, without retraining: **86.5% → 1.9%** on 104 harmful prompts (Ministral-3-3B) |
+| [**GRUB-Pain**](https://github.com/shm0m/GRUB-Pain) | A 32-bit x86 kernel in assembly, booted by GRUB (team of 3) |
+| [**VM-0verride**](https://github.com/shm0m/VM-0verride) | Colorblindness correction for Linux VMs, from a DRM kernel module to a desktop magnifier |
 
 ### Stack
 
@@ -36,38 +44,12 @@ I'm **Shaima**, a cybersecurity and AI engineer. I build agents that hunt vulner
 
 </details>
 
-### Trophies
-
-<p align="center"><img src="assets/trophies.svg" alt="GitHub trophies for shm0m"></p>
-
-### GitHub stats
+### Activity
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/details-dark.svg">
     <img src="assets/details-light.svg" width="700" alt="Contributions over the last year for shm0m">
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-    <img src="assets/stats-light.svg" width="340" alt="GitHub stats for shm0m">
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg">
-    <img src="assets/languages-light.svg" width="340" alt="Top languages by repo for shm0m">
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/commit-languages-dark.svg">
-    <img src="assets/commit-languages-light.svg" width="340" alt="Most committed languages for shm0m">
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/hours-dark.svg">
-    <img src="assets/hours-light.svg" width="340" alt="Commits by hour of the day for shm0m">
   </picture>
 </p>
 

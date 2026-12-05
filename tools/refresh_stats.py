@@ -3,11 +3,8 @@ import re, sys, time, urllib.request, xml.dom.minidom
 
 USER = 'shm0m'
 CARDS = 'https://github-profile-summary-cards.vercel.app/api/cards/%s?username=' + USER + '&theme=%s%s'
-TROPHIES = ('https://github-trophies.vercel.app/?username=' + USER +
-            '&title=Commits,MultiLanguage,LongTimeUser,Followers&theme=darkhub&no-bg=true&no-frame=false&column=4&margin-w=10&margin-h=10')
 # file name -> (route, extra query)
-ROUTES = {'details': ('profile-details', ''), 'stats': ('stats', ''), 'languages': ('repos-per-language', '&exclude=C%2B%2B'),
-          'commit-languages': ('most-commit-language', ''), 'hours': ('productive-time', '&utcOffset=1')}
+ROUTES = {'details': ('profile-details', '')}
 THEMES = (('dark', 'github_dark', '#f2f0ea'), ('light', 'github', '#141619'))  # titles in bone / ink
 
 def gray(svg):
@@ -39,7 +36,6 @@ def main():
         for theme, service_theme, title in THEMES:
             svg = fetch(CARDS % (route, service_theme, extra))
             out['%s-%s' % (name, theme)] = gray(re.sub('#0366d6', title, svg, flags=re.I))
-    out['trophies'] = gray(fetch(TROPHIES))
     for name, svg in out.items():  # written only once every card has arrived
         with open('assets/%s.svg' % name, 'w', encoding='utf-8', newline='\n') as f:
             f.write(svg)
