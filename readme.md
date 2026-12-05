@@ -26,12 +26,11 @@ I'm **Shaima**, a cybersecurity and AI engineer. I build agents that hunt vulner
 <summary>Additional skills</summary>
 <br>
 
-<!-- logos from Simple Icons and Iconify in one violet (#8568db) that reads on both GitHub themes; concepts get symbolic icons -->
-| focus | <img src="https://api.iconify.design/mdi/shield-lock.svg?color=%238568db" height="14" alt=""> AI security · <img src="https://api.iconify.design/mdi/sword-cross.svg?color=%238568db" height="14" alt=""> LLM red teaming · <img src="https://api.iconify.design/mdi/compass.svg?color=%238568db" height="14" alt=""> alignment · <img src="https://api.iconify.design/mdi/clipboard-check.svg?color=%238568db" height="14" alt=""> evals · <img src="https://api.iconify.design/mdi/robot.svg?color=%238568db" height="14" alt=""> agentic offensive tooling |
+| focus | AI security · LLM red teaming · alignment · evals · agentic offensive tooling |
 |:---|:---|
-| **offensive / red team** | <img src="https://api.iconify.design/mdi/lock-open-variant.svg?color=%238568db" height="14" alt=""> pentest · <img src="https://api.iconify.design/mdi/chip.svg?color=%238568db" height="14" alt=""> reverse engineering · <img src="https://api.iconify.design/mdi/brain.svg?color=%238568db" height="14" alt=""> adversarial ML |
-| **data & ai** | <img src="https://api.iconify.design/mdi/robot.svg?color=%238568db" height="14" alt=""> agentic AI · <img src="https://api.iconify.design/mdi/database-search.svg?color=%238568db" height="14" alt=""> RAG · <img src="https://api.iconify.design/mdi/graph.svg?color=%238568db" height="14" alt=""> algorithms & data structures |
-| **defensive / blue team** | <img src="https://api.iconify.design/mdi/shield-bug.svg?color=%238568db" height="14" alt=""> vulnerability management · <img src="https://api.iconify.design/mdi/alarm-light.svg?color=%238568db" height="14" alt=""> incident response · <img src="https://api.iconify.design/mdi/fingerprint.svg?color=%238568db" height="14" alt=""> forensics · <img src="https://api.iconify.design/mdi/shield-check.svg?color=%238568db" height="14" alt=""> architecture hardening · <img src="https://api.iconify.design/mdi/shield-alert.svg?color=%238568db" height="14" alt=""> threat modeling |
+| **offensive / red team** | pentest · reverse engineering · adversarial ML |
+| **data & ai** | agentic AI · RAG · algorithms & data structures |
+| **defensive / blue team** | vulnerability management · incident response · forensics · architecture hardening · threat modeling |
 
 </details>
 
