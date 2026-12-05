@@ -26,11 +26,13 @@ I'm **Shaima**, a cybersecurity and AI engineer. I build agents that hunt vulner
 <summary>Additional skills</summary>
 <br>
 
-| focus | AI security · LLM red teaming · alignment · evals · agentic offensive tooling |
+| domain | skills |
 |:---|:---|
-| **offensive / red team** | pentest · reverse engineering · adversarial ML |
-| **data & ai** | agentic AI · RAG · algorithms & data structures |
-| **defensive / blue team** | vulnerability management · incident response · forensics · architecture hardening · threat modeling |
+| **AI security** | LLM red teaming · adversarial ML · alignment · evals |
+| **offensive security** | pentest · reverse engineering · agentic offensive tooling |
+| **AI engineering** | agentic AI · RAG · algorithms & data structures |
+| **defense** | vulnerability management · threat modeling · architecture hardening |
+| **investigation** | incident response · forensics |
 
 </details>
 
