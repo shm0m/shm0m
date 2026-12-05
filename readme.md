@@ -5,6 +5,8 @@
   </picture>
 </a>
 
+### About
+
 I'm **Shaima**, a cybersecurity and AI engineer. I build agents that hunt vulnerabilities, and I red-team LLMs: AI for security, and security for AI. A finding only counts once I've exploited it.
 
 - Incoming vulnerability management engineer at Thales: AI that finds which CVEs are actually exploitable
@@ -12,6 +14,8 @@ I'm **Shaima**, a cybersecurity and AI engineer. I build agents that hunt vulner
 - 2200+ points across 105 challenges on [Root-Me](https://www.root-me.org/klawd-1067490?lang=fr)
 - Final year of an MEng in Cybersecurity at ECE Paris, 4.0/4.0 GPA
 - French (native), English (C1), Arabic (C1), Spanish (B2)
+
+### Stack
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
@@ -31,16 +35,42 @@ I'm **Shaima**, a cybersecurity and AI engineer. I build agents that hunt vulner
 
 </details>
 
-<p>
+### Trophies
+
+<p align="center"><img src="assets/trophies.svg" alt="GitHub trophies for shm0m"></p>
+
+### GitHub stats
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/details-dark.svg">
+    <img src="assets/details-light.svg" width="700" alt="Contributions over the last year for shm0m">
+  </picture>
+</p>
+
+<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-    <img src="assets/stats-light.svg" width="49%" alt="GitHub stats for shm0m">
+    <img src="assets/stats-light.svg" width="340" alt="GitHub stats for shm0m">
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg">
-    <img src="assets/languages-light.svg" width="49%" alt="Top languages by repo for shm0m">
+    <img src="assets/languages-light.svg" width="340" alt="Top languages by repo for shm0m">
   </picture>
 </p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/commit-languages-dark.svg">
+    <img src="assets/commit-languages-light.svg" width="340" alt="Most committed languages for shm0m">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hours-dark.svg">
+    <img src="assets/hours-light.svg" width="340" alt="Commits by hour of the day for shm0m">
+  </picture>
+</p>
+
+### More
 
 <details>
 <summary>Where it started</summary>
