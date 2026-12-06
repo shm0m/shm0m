@@ -6,8 +6,8 @@ SKILLS = (
     ('AI security', ('LLM red teaming', 'adversarial ML', 'alignment', 'evals')),
     ('offensive security', ('reverse engineering', 'agentic offensive tooling')),
     ('AI engineering', ('agentic AI', 'RAG', 'algorithms & data structures')),
-    ('defense', ('vulnerability management', 'threat modeling', 'architecture hardening')),
-    ('investigation', ('incident response', 'forensics')),
+    ('defense & investigation', ('vulnerability management', 'threat modeling', 'architecture hardening',
+                                 'incident response', 'forensics')),
 )
 THEMES = {  # label, pill text, pill fill and opacity, divider: the stack's greys and GitHub's code chips
     'dark': ('#9aa4af', '#f0f6fc', '#656c76', .2, '#30363d'),
@@ -34,7 +34,7 @@ def pill(cx, y, text, size, h, pad):
     return ('<rect class="p" x="%g" y="%g" width="%g" height="%g" rx="%g"/><text class="c" x="%g" y="%g">%s</text>'
             % (cx - w / 2, y, w, h, h * .24, cx, y + h / 2 + size * .36, esc(text)))
 
-def wide(theme, W=1200, label=19, chip=15, h=26, pad=9, gap=9, top=50):
+def wide(theme, W=1200, label=19, chip=18, h=30, pad=10, gap=10, top=50):
     """One column per domain, its pills stacked: each column as wide as its longest line, the rest shared out."""
     need = [max(len(d) * EM * label, max(len(s) for s in sk) * EM * chip + 2 * pad) for d, sk in SKILLS]
     spare = (W - sum(need)) / len(need)
