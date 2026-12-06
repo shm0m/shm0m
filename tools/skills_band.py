@@ -1,6 +1,9 @@
-"""Draws the additional skills as a band in the stack's format: one column per domain, its label in grey
-mono, its skills as pills. Writes assets/skills-{dark,light}.svg and the phone layout -narrow.svg.
-Text is left as SVG text in GitHub's own monospace stack, so the pills read like GitHub's code chips."""
+"""Draws the additional skills under the stack, as horizontal lists: each domain's label in the stack's grey
+mono, right-aligned against a divider, its skills as pills in a row to the right.
+Writes assets/skills-{dark,light}.svg and the phone layout assets/skills-{dark,light}-narrow.svg, where each
+label sits above its pills. Text stays SVG text in GitHub's own monospace stack, so the pills read like
+GitHub's code chips."""
+from itertools import combinations
 
 SKILLS = (
     ('AI security', ('LLM red teaming', 'adversarial ML', 'alignment', 'evals')),
@@ -29,59 +32,79 @@ def head(w, h, theme, label, chip):
             '.c{fill:%s;font-size:%gpx}.p{fill:%s;fill-opacity:%g}</style>'
             % (w, h, w, h, esc(alt()), esc(alt()), MONO, lc, label, tc, chip, pc, po))
 
-def pill(cx, y, text, size, h, pad):
+def pill(x, y, text, size, h, pad):
+    """A pill whose left edge is x; returns its markup and width."""
     w = len(text) * EM * size + 2 * pad
     return ('<rect class="p" x="%g" y="%g" width="%g" height="%g" rx="%g"/><text class="c" x="%g" y="%g">%s</text>'
-            % (cx - w / 2, y, w, h, h * .24, cx, y + h / 2 + size * .36, esc(text)))
+            % (x, y, w, h, h * .24, x + w / 2, y + h / 2 + size * .36, esc(text))), w
 
-def wide(theme, W=1200, label=19, chip=18, h=30, pad=10, gap=10, top=50):
-    """One column per domain, its pills stacked: each column as wide as its longest line, the rest shared out."""
-    need = [max(len(d) * EM * label, max(len(s) for s in sk) * EM * chip + 2 * pad) for d, sk in SKILLS]
-    spare = (W - sum(need)) / len(need)
-    assert spare >= 20, 'pills too wide for the band: lower chip'
-    rows = max(len(sk) for _, sk in SKILLS)
-    H = round(top + rows * (h + gap) - gap + 18)
-    out, x = [head(W, H, theme, label, chip)], 0
-    for i, ((domain, skills), n) in enumerate(zip(SKILLS, need)):
-        cx = x + (n + spare) / 2
-        out.append('<text class="l" x="%g" y="30">%s</text>' % (cx, esc(domain)))
-        out += [pill(cx, top + j * (h + gap), s, chip, h, pad) for j, s in enumerate(skills)]
-        x += n + spare
-        if i < len(SKILLS) - 1:
-            out.append('<path d="M%g 8V%d" stroke="%s"/>' % (x, H - 8, THEMES[theme][4]))
-    return ''.join(out) + '</svg>'
+def lines(skills, size, pad, gap, room, balance):
+    """Breaks a domain's pills into rows that fit in room. Left-aligned rows fill up like wrapped text;
+    centred rows take the fewest lines with the breaks that even them out."""
+    widths = [len(s) * EM * size + 2 * pad for s in skills]
+    assert max(widths) <= room, 'a pill is wider than the band: lower chip'
+    if not balance:
+        rows, used = [[]], -gap
+        for s, w in zip(skills, widths):
+            if rows[-1] and used + gap + w > room:
+                rows.append([]); used = -gap
+            rows[-1].append(s); used += gap + w
+        return rows
+    span = lambda a, b: sum(widths[a:b]) + gap * (b - a - 1)
+    for n in range(1, len(skills) + 1):
+        fits = []
+        for cuts in combinations(range(1, len(skills)), n - 1):
+            edges = (0,) + cuts + (len(skills),)
+            longest = max(span(a, b) for a, b in zip(edges, edges[1:]))
+            if longest <= room:
+                fits.append((longest, edges))
+        if fits:
+            edges = min(fits)[1]
+            return [skills[a:b] for a, b in zip(edges, edges[1:])]
+
+def wide(theme, W=1200, label=19, chip=18, h=30, pad=10, gap=10, rule=14, top=12, between=12):
+    """Labels right-aligned in a left column, a divider, then each domain's pills in rows."""
+    lw = max(len(d) for d, _ in SKILLS) * EM * label
+    x0 = lw + 2 * rule
+    body, y = [], top
+    for domain, skills in SKILLS:
+        body.append('<text class="l" x="%g" y="%g" style="text-anchor:end">%s</text>'
+                    % (lw, y + h / 2 + label * .34, esc(domain)))
+        for row in lines(skills, chip, pad, gap, W - x0 - 4, balance=False):
+            x = x0
+            for s in row:
+                markup, w = pill(x, y, s, chip, h, pad)
+                body.append(markup)
+                x += w + gap
+            y += h + gap
+        y += between - gap
+    H = round(y - between + top)
+    body.append('<path d="M%g 8V%d" stroke="%s"/>' % (lw + rule, H - 8, THEMES[theme][4]))
+    return head(W, H, theme, label, chip) + ''.join(body) + '</svg>'
 
 def narrow(theme, W=628, label=21, chip=22, h=36, pad=11, gap=10, margin=16):
-    """Phones: the domains one under the other, the pills of each flowing in centred rows."""
+    """Phones: each label centred above its pills, which wrap in centred rows."""
     body, y = [], 0
     for domain, skills in SKILLS:
         y += 34
         body.append('<text class="l" x="%g" y="%g">%s</text>' % (W / 2, y, esc(domain)))
         y += 14
-        rows, row, used = [], [], 0
-        for s in skills:
-            w = len(s) * EM * chip + 2 * pad
-            if row and used + gap + w > W - 2 * margin:
-                rows.append(row); row, used = [], 0
-            used += (gap if row else 0) + w
-            row.append((s, w))
-        rows.append(row)
-        for row in rows:
-            x = (W - sum(w for _, w in row) - gap * (len(row) - 1)) / 2
-            for s, w in row:
-                body.append(pill(x + w / 2, y, s, chip, h, pad))
+        for row in lines(skills, chip, pad, gap, W - 2 * margin, balance=True):
+            x = (W - sum(len(s) * EM * chip + 2 * pad for s in row) - gap * (len(row) - 1)) / 2
+            for s in row:
+                markup, w = pill(x, y, s, chip, h, pad)
+                body.append(markup)
                 x += w + gap
             y += h + gap
         y += 12
-    H = round(y)
-    return head(W, H, theme, label, chip) + ''.join(body) + '</svg>'
+    return head(W, round(y), theme, label, chip) + ''.join(body) + '</svg>'
 
 def main():
     for theme in THEMES:
         for name, svg in (('skills-%s' % theme, wide(theme)), ('skills-%s-narrow' % theme, narrow(theme))):
             with open('assets/%s.svg' % name, 'w', encoding='utf-8', newline='\n') as f:
                 f.write(svg)
-    print('skills band written')
+    print('skills written')
 
 if __name__ == '__main__':
     main()
