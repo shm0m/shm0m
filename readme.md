@@ -36,11 +36,12 @@
 <summary>Additional skills</summary>
 <br>
 
-**AI security** &nbsp; `LLM red teaming` `adversarial ML` `alignment` `evals`<br>
-**offensive security** &nbsp; `reverse engineering` `agentic offensive tooling`<br>
-**AI engineering** &nbsp; `agentic AI` `RAG` `algorithms & data structures`<br>
-**defense** &nbsp; `vulnerability management` `threat modeling` `architecture hardening`<br>
-**investigation** &nbsp; `incident response` `forensics`
+<picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/skills-dark-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/skills-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/skills-light-narrow.svg">
+  <img src="assets/skills-light.svg" width="100%" alt="AI security: LLM red teaming, adversarial ML, alignment, evals. offensive security: reverse engineering, agentic offensive tooling. AI engineering: agentic AI, RAG, algorithms &amp; data structures. defense: vulnerability management, threat modeling, architecture hardening. investigation: incident response, forensics">
+</picture>
 
 </details>
 
