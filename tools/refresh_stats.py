@@ -14,6 +14,10 @@ def gray(svg):
         return '#' + '%02x' % round(.2126 * r + .7152 * gr + .0722 * b) * 3
     return re.sub(r'(?<!href=")#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b', g, svg)
 
+def clear(svg):
+    """The card's own background goes: GitHub's page shows through, in every theme."""
+    return re.sub(r'(<rect x="1" y="1"[^>]*?)fill="#[0-9a-fA-F]{3,6}"', r'\1fill="none"', svg, count=1)
+
 def fetch(url):
     for attempt in range(3):
         try:
@@ -31,11 +35,12 @@ def fetch(url):
 
 def main():
     assert gray('fill="#0366d6"') == 'fill="#595959"' and gray('href="#abc"') == 'href="#abc"'
+    assert clear('<rect x="1" y="1" rx="5" fill="#111111">') == '<rect x="1" y="1" rx="5" fill="none">'
     out = {}
     for name, (route, extra) in ROUTES.items():
         for theme, service_theme, title in THEMES:
             svg = fetch(CARDS % (route, service_theme, extra))
-            out['%s-%s' % (name, theme)] = gray(re.sub('#0366d6', title, svg, flags=re.I))
+            out['%s-%s' % (name, theme)] = clear(gray(re.sub('#0366d6', title, svg, flags=re.I)))
     for name, svg in out.items():  # written only once every card has arrived
         with open('assets/%s.svg' % name, 'w', encoding='utf-8', newline='\n') as f:
             f.write(svg)
