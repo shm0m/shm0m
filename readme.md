@@ -40,7 +40,7 @@
   <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/skills-dark-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/skills-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/skills-light-narrow.svg">
-  <img src="assets/skills-light.svg" width="100%" alt="AI security: LLM red teaming, adversarial ML, alignment, evals. offensive security: reverse engineering, agentic offensive tooling. AI engineering: agentic AI, RAG, algorithms &amp; data structures. defense: vulnerability management, threat modeling, architecture hardening. investigation: incident response, forensics">
+  <img src="assets/skills-light.svg" width="100%" alt="AI security: LLM red teaming, adversarial ML, alignment, evals. offensive security: reverse engineering, agentic offensive tooling. AI engineering: agentic AI, RAG, algorithms &amp; data structures. defense &amp; investigation: vulnerability management, threat modeling, architecture hardening, incident response, forensics">
 </picture>
 
 </details>
