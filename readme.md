@@ -36,13 +36,11 @@
 <summary>Additional skills</summary>
 <br>
 
-| domain | skills |
-|:---|:---|
-| **AI security** | LLM red teaming · adversarial ML · alignment · evals |
-| **offensive security** | reverse engineering · agentic offensive tooling |
-| **AI engineering** | agentic AI · RAG · algorithms & data structures |
-| **defense** | vulnerability management · threat modeling · architecture hardening |
-| **investigation** | incident response · forensics |
+**AI security** &nbsp; `LLM red teaming` `adversarial ML` `alignment` `evals`<br>
+**offensive security** &nbsp; `reverse engineering` `agentic offensive tooling`<br>
+**AI engineering** &nbsp; `agentic AI` `RAG` `algorithms & data structures`<br>
+**defense** &nbsp; `vulnerability management` `threat modeling` `architecture hardening`<br>
+**investigation** &nbsp; `incident response` `forensics`
 
 </details>
 
