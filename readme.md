@@ -20,13 +20,15 @@
 | project | what it does |
 |:---|:---|
 | [**argos**](https://github.com/shm0m/argos) | Removes refusal from an LLM by editing its weights, without retraining: **86.5% → 1.9%** on 104 harmful prompts (Ministral-3-3B) |
-| [**GRUB-Pain**](https://github.com/shm0m/GRUB-Pain) | A 32-bit x86 kernel in assembly, booted by GRUB (team of 3) |
-| [**VM-0verride**](https://github.com/shm0m/VM-0verride) | Colorblindness correction for Linux VMs, from a DRM kernel module to a desktop magnifier |
+| [**GRUB‑Pain**](https://github.com/shm0m/GRUB-Pain) | A 32-bit x86 kernel in assembly, booted by GRUB (team of 3) |
+| [**VM‑0verride**](https://github.com/shm0m/VM-0verride) | Colorblindness correction for Linux VMs, from a DRM kernel module to a desktop magnifier |
 
 ### Stack
 
 <picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/stack-dark-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/stack-light-narrow.svg">
   <img src="assets/stack-light.svg" width="100%" alt="offensive: Ghidra, Metasploit, Nmap. AI and data: LangChain, MCP, MongoDB, SQL. code: Python, C, Rust, Bash. infra and defense: Docker, Kubernetes, GitLab, Red Hat">
 </picture>
 
@@ -34,13 +36,12 @@
 <summary>Additional skills</summary>
 <br>
 
-| domain | skills |
-|:---|:---|
-| **AI security** | LLM red teaming · adversarial ML · alignment · evals |
-| **offensive security** | reverse engineering · agentic offensive tooling |
-| **AI engineering** | agentic AI · RAG · algorithms & data structures |
-| **defense** | vulnerability management · threat modeling · architecture hardening |
-| **investigation** | incident response · forensics |
+<picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/skills-dark-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/skills-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/skills-light-narrow.svg">
+  <img src="assets/skills-light.svg" width="100%" alt="AI security: LLM red teaming, adversarial ML, alignment, evals. offensive security: reverse engineering, agentic offensive tooling. AI engineering: agentic AI, RAG, algorithms &amp; data structures. defense: vulnerability management, threat modeling, architecture hardening. investigation: incident response, forensics">
+</picture>
 
 </details>
 
