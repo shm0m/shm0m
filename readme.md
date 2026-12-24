@@ -45,15 +45,6 @@
 
 </details>
 
-### Activity
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/details-dark.svg">
-    <img src="assets/details-light.svg" width="700" alt="Contributions over the last year for shm0m">
-  </picture>
-</p>
-
 ### More
 
 <details>
